@@ -1,0 +1,10 @@
+/* Generated for the temporary ARM64 verification build from serlog.mc. */
+#ifndef _SERLOG_
+#define _SERLOG_
+#define SERIAL_KERNEL_DEBUGGER_ACTIVE ((NTSTATUS)0x40060001L)
+#define SERIAL_FIFO_PRESENT            ((NTSTATUS)0x40060002L)
+#define SERIAL_REGISTERS_NOT_MAPPED    ((NTSTATUS)0xC006000AL)
+#define SERIAL_DLAB_INVALID            ((NTSTATUS)0xC0060024L)
+#define SERIAL_DISABLED_PORT           ((NTSTATUS)0x40060022L)
+#define SERIAL_HARDWARE_FAILURE        ((NTSTATUS)0xC006002DL)
+#endif

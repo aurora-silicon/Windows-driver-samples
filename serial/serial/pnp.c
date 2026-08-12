@@ -1606,7 +1606,9 @@ Return Value:
    ULONG ioResIndex = 0;
    ULONG curIoIndex = 0;
    ULONG gotMem = 0;
+#if !defined(AURORA_QEMU_PCI_SERIAL)
    BOOLEAN DebugPortInUse = FALSE;
+#endif
 
    PAGED_CODE();
 
@@ -1673,7 +1675,7 @@ Return Value:
 
         if ((gotMem == 0) && (gotIO == 0)
                          && (pPartialTrResourceDesc->u.Memory.Length
-                         == (SERIAL_REGISTER_SPAN + SERIAL_STATUS_LENGTH))) {
+                         >= (SERIAL_REGISTER_SPAN + SERIAL_STATUS_LENGTH))) {
             gotMem = 1;
             PConfig->TrController = pPartialTrResourceDesc->u.Memory.Start;
 
@@ -1725,6 +1727,7 @@ Return Value:
         goto End;
    }
 
+#if !defined(AURORA_QEMU_PCI_SERIAL)
    //
    // First check what type of AddressSpace this port is in. Then check
    // if the debugger is using this port. If it is, set DebugPortInUse to TRUE.
@@ -1776,6 +1779,7 @@ Return Value:
       status = STATUS_INSUFFICIENT_RESOURCES;
       goto End;
    }
+#endif
 
 End:
 
